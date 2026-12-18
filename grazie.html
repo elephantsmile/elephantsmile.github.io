@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenotazione – Elephant's Smile B&amp;B</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:Inter,sans-serif;background:#faf5ee;color:#2a2420;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.c{background:#fff;border-radius:14px;padding:32px;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
+h1{font-family:Fraunces,serif;margin:0 0 10px}.r{background:#faf5ee;border-radius:10px;padding:14px;margin:16px 0;text-align:left}
+a{color:#b4532a}.btn{display:inline-block;background:#b4532a;color:#fff;border-radius:40px;padding:12px 22px;text-decoration:none;font-weight:600;margin-top:10px}</style></head>
+<body><div class="c" id="c"><h1>…</h1></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyprqvEhfCblpuMNPJsYeLdQvVboxrNC-OzvmC61PPGuvlZltOZdUVphHYMzwppSRxC-g/exec';
+const q=new URLSearchParams(location.search),en=q.get('lang')==='en',sid=q.get('sid')||'';
+const N={C1:en?'Room 1':'Camera 1',C2:en?'Room 2':'Camera 2',C3:en?'Room 3':'Camera 3',C4:en?'Room 4':'Camera 4'};
+const d=s=>s.split('-').reverse().join('/');
+const c=document.getElementById('c');
+c.innerHTML='<h1>'+(en?'Confirming your payment…':'Sto confermando il pagamento…')+'</h1>';
+let tent=0;
+async function verifica(){
+ try{const r=await fetch(API+'?api=conferma&sid='+encodeURIComponent(sid));const j=await r.json();
+  if(j.errore)throw new Error(j.errore);
+  if(!j.pagato){if(++tent<6){setTimeout(verifica,4000);return}
+   c.innerHTML='<h1>'+(en?'Payment not confirmed yet':'Pagamento non ancora confermato')+'</h1><p>'+(en?'If you were charged, you will receive a confirmation email shortly. Otherwise contact us on WhatsApp.':'Se l\'addebito è avvenuto riceverai a breve una email di conferma. Altrimenti scrivici su WhatsApp.')+'</p><a class="btn" href="https://wa.me/393291576417">WhatsApp</a>';return}
+  c.innerHTML='<h1>'+(en?'Booking confirmed! 🐘':'Prenotazione confermata! 🐘')+'</h1><p>'+(en?'Thank you, we look forward to welcoming you to Catania.':'Grazie, ti aspettiamo a Catania.')+'</p>'+
+   '<div class="r"><b>'+N[j.camera]+'</b><br>'+d(j.arrivo)+' → '+d(j.partenza)+'<br>'+(en?'Booking number: ':'Numero prenotazione: ')+j.numero+'</div>'+
+   '<p>'+(en?'We have sent you an email with the link for the online check-in (required by Italian law). After the check-in you will receive the instructions to get in.':'Ti abbiamo inviato una email con il link per il check-in online (obbligatorio per legge). Dopo il check-in riceverai le istruzioni per entrare.')+'</p>'+
+   '<p>'+(en?'Questions? ':'Domande? ')+'<a href="https://wa.me/393291576417">WhatsApp +39 329 157 6417</a></p><a class="btn" href="/">'+(en?'Back to the website':'Torna al sito')+'</a>';
+ }catch(e){c.innerHTML='<h1>'+(en?'Something went wrong':'Qualcosa non ha funzionato')+'</h1><p>'+e.message+'</p><a class="btn" href="https://wa.me/393291576417">WhatsApp</a>'}
+}
+verifica();
+</script></body></html>
