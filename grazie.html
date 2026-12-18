@@ -16,7 +16,7 @@ const c=document.getElementById('c');
 c.innerHTML='<h1>'+(en?'Confirming your payment…':'Sto confermando il pagamento…')+'</h1>';
 let tent=0;
 async function verifica(){
- try{const r=await fetch(API+'?api=conferma&sid='+encodeURIComponent(sid));const j=await r.json();
+ try{const r=await fetch(API+'?api=conferma&cs='+encodeURIComponent(sid));const j=await r.json();
   if(j.errore)throw new Error(j.errore);
   if(!j.pagato){if(++tent<6){setTimeout(verifica,4000);return}
    c.innerHTML='<h1>'+(en?'Payment not confirmed yet':'Pagamento non ancora confermato')+'</h1><p>'+(en?'If you were charged, you will receive a confirmation email shortly. Otherwise contact us on WhatsApp.':'Se l\'addebito è avvenuto riceverai a breve una email di conferma. Altrimenti scrivici su WhatsApp.')+'</p><a class="btn" href="https://wa.me/393291576417">WhatsApp</a>';return}
