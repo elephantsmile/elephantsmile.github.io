@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elephant's Smile B&amp;B – Catania centro, balconi vista porto</title>
+<meta name="description" content="B&amp;B nel centro storico di Catania, a pochi minuti dalla Stazione Centrale e dal Duomo. 4 camere con bagno privato, aria condizionata e Wi-Fi. Prenota direttamente: -10% rispetto ai portali.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#b4532a;--terra-d:#8f3e1d;--mare:#1f4e5f;--crema:#faf5ee;--sabbia:#efe4d4;--ink:#2a2420;--muted:#6f6359;--ok:#2f7d4f;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--crema);line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+a{color:var(--terra)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,245,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--sabbia)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-family:Fraunces,serif;font-size:1.25rem;font-weight:600;color:var(--ink);text-decoration:none}
+.logo span{color:var(--terra)}
+nav.menu{display:flex;gap:18px;align-items:center;font-size:.95rem}
+nav.menu a{color:var(--ink);text-decoration:none}
+.lang button{border:1px solid var(--sabbia);background:#fff;border-radius:20px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem}
+.lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:40px;padding:12px 22px;font:600 1rem Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--terra-d)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--sabbia)}
+.btn[disabled]{opacity:.5;cursor:default}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#333 center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6))}
+.hero .wrap{position:relative;padding-bottom:48px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:760px}
+.hero p{font-size:1.15rem;max-width:620px;margin:0 0 22px}
+.badge{display:inline-block;background:#fff;color:var(--terra);font-weight:600;border-radius:30px;padding:4px 12px;font-size:.85rem;margin-bottom:14px}
+section{padding:64px 0}
+.cerca{background:#fff;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.08);padding:20px;margin-top:-48px;position:relative;z-index:5;display:grid;grid-template-columns:1fr 1fr 120px auto;gap:12px;align-items:end}
+.cerca label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
+.cerca input,.cerca select,.form input,.form select{width:100%;padding:11px 12px;border:1px solid #ddd2c3;border-radius:10px;font:inherit;background:#fff}
+.risultati{display:grid;gap:16px;margin-top:22px}
+.ris{display:grid;grid-template-columns:200px 1fr auto;gap:16px;background:#fff;border-radius:var(--r);padding:14px;align-items:center;border:1px solid var(--sabbia)}
+.ris img{width:200px;height:140px;object-fit:cover;border-radius:10px}
+.ris .prezzo{text-align:right}.ris .prezzo b{font-size:1.4rem;display:block}
+.no{opacity:.55}
+.msg{padding:12px 14px;border-radius:10px;background:var(--sabbia);margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.punti{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.punto{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--sabbia)}
+.punto b{display:block;margin-bottom:4px}
+.camere{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.camera{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--sabbia)}
+.camera .foto{position:relative;aspect-ratio:3/2;background:#ddd}
+.camera .foto img{width:100%;height:100%;object-fit:cover}
+.camera .frecce{position:absolute;inset:auto 10px 10px auto;display:flex;gap:6px}
+.camera .frecce button{border:0;background:rgba(255,255,255,.9);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+.camera .testo{padding:18px}
+.tag{display:inline-block;font-size:.8rem;background:var(--crema);border-radius:20px;padding:3px 10px;margin:0 6px 6px 0}
+.galleria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.galleria img{aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer}
+.recensioni{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rec{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--sabbia)}
+.rec .st{color:#e0a100;letter-spacing:2px}
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.box{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--sabbia)}
+.box ul{padding-left:18px;margin:8px 0 0}
+.mappa{border:0;width:100%;height:340px;border-radius:var(--r)}
+footer{background:var(--mare);color:#dbe7ea;padding:40px 0;font-size:.9rem}
+footer a{color:#fff}
+.modale{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modale.on{display:flex}
+.modale .dentro{background:#fff;border-radius:var(--r);max-width:480px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.form label{font-size:.85rem;color:var(--muted);display:block;margin:10px 0 4px}
+.riepilogo{background:var(--crema);border-radius:10px;padding:12px;margin:10px 0;font-size:.95rem}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin-top:12px}
+.check input{width:auto;margin-top:3px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:60}
+.lb.on{display:flex}.lb img{max-height:90vh;max-width:94vw}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;border-radius:40px;padding:12px 16px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media(max-width:820px){nav.menu a.voce{display:none}.cerca{grid-template-columns:1fr 1fr;margin-top:-30px}.cerca .btn{grid-column:1/-1}
+.ris{grid-template-columns:1fr}.ris img{width:100%;height:180px}.ris .prezzo{text-align:left}
+.grid2,.camere,.recensioni,.info,.punti{grid-template-columns:1fr}.galleria{grid-template-columns:repeat(2,1fr)}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Elephant's <span>Smile</span></a>
+  <nav class="menu">
+    <a class="voce" href="#camere" data-t="nav_camere">Camere</a>
+    <a class="voce" href="#posizione" data-t="nav_pos">Posizione</a>
+    <a class="voce" href="#info" data-t="nav_info">Info</a>
+    <span class="lang"><button id="b-it" onclick="lingua('it')">IT</button> <button id="b-en" onclick="lingua('en')">EN</button></span>
+    <a class="btn" href="#prenota" data-t="prenota">Prenota</a>
+  </nav>
+</div></header>
+
+<div class="hero" id="hero"><div class="wrap">
+  <span class="badge" data-t="badge">−10% prenotando direttamente</span>
+  <h1 data-t="h1">Il tuo B&amp;B nel cuore di Catania, con vista sul porto</h1>
+  <p data-t="sotto">Quattro camere in un palazzo d'epoca a pochi passi dalla Stazione Centrale e dal Duomo. Prenota qui: prezzo più basso che sui portali e nessuna commissione.</p>
+  <a class="btn" href="#prenota" data-t="verifica">Verifica disponibilità</a>
+</div></div>
+
+<div class="wrap" id="prenota">
+  <div class="cerca">
+    <div><label data-t="arrivo">Arrivo</label><input type="date" id="arrivo"></div>
+    <div><label data-t="partenza">Partenza</label><input type="date" id="partenza"></div>
+    <div><label data-t="ospiti">Ospiti</label><select id="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <button class="btn" onclick="cerca()" data-t="cerca">Cerca</button>
+  </div>
+  <div id="risultati" class="risultati"></div>
+</div>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2 data-t="perche_t">Perché prenotare direttamente</h2>
+      <p data-t="perche_p">Prenotando sul nostro sito paghi il 10% in meno rispetto a Booking ed Expedia, parli direttamente con noi e ricevi subito tutte le istruzioni per l'arrivo.</p>
+      <div class="punti">
+        <div class="punto"><b data-t="p1_t">−10% garantito</b><span data-t="p1">Rispetto al prezzo dei portali, per le stesse date.</span></div>
+        <div class="punto"><b data-t="p2_t">Pagamento sicuro</b><span data-t="p2">Carta di credito tramite Stripe.</span></div>
+        <div class="punto"><b data-t="p3_t">Cancellazione gratuita</b><span data-t="p3">Fino a 7 giorni prima dell'arrivo.</span></div>
+      </div>
+    </div>
+    <img id="foto-perche" alt="" style="border-radius:var(--r);aspect-ratio:4/3;object-fit:cover">
+  </div>
+</section>
+
+<section id="camere" style="background:#fff">
+  <div class="wrap">
+    <h2 data-t="camere_t">Le camere</h2>
+    <p data-t="camere_p" style="color:var(--muted)">Tutte con bagno privato, aria condizionata, riscaldamento, Wi-Fi gratuito e TV.</p>
+    <div class="camere" id="lista-camere"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="spazi_t">Gli spazi</h2>
+    <div class="galleria" id="galleria"></div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2 data-t="rec_t">Cosa dicono gli ospiti</h2>
+    <div class="recensioni">
+      <div class="rec"><div class="st">★★★★★</div><p data-t="r1">“Room clean, being cleaned every day by a very warm and nice cleaning lady. Close to Piazza del Duomo, in the city centre.”</p><b>Ginny</b> · Google</div>
+      <div class="rec"><div class="st">★★★★★</div><p data-t="r2">“We had a quite big room with view to the sea. The owner is really friendly and he helped us whenever needed. Bus and train station near.”</p><b>Emőke</b> · Google</div>
+      <div class="rec"><div class="st">★★★★★</div><p data-t="r3">“Matteo (il titolare) è un ragazzo davvero in gamba, comprensivo e disponibile.”</p><b>Mario</b> · Google</div>
+    </div>
+  </div>
+</section>
+
+<section id="posizione">
+  <div class="wrap grid2">
+    <div>
+      <h2 data-t="pos_t">Posizione</h2>
+      <p><b>Piazza dei Martiri 8, 95131 Catania</b></p>
+      <ul>
+        <li data-t="pos1">Stazione Centrale e autobus per l'aeroporto a pochi minuti a piedi</li>
+        <li data-t="pos2">Duomo e Pescheria a circa 10 minuti a piedi</li>
+        <li data-t="pos3">Ristoranti, bar e noleggi auto sotto casa</li>
+        <li data-t="pos4">Navetta per l'aeroporto su richiesta (a pagamento)</li>
+      </ul>
+    </div>
+    <iframe class="mappa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Piazza+dei+Martiri+8,+Catania&output=embed" title="Mappa"></iframe>
+  </div>
+</section>
+
+<section id="info" style="background:#fff">
+  <div class="wrap info">
+    <div class="box">
+      <h3 data-t="info_t">Informazioni utili</h3>
+      <ul>
+        <li data-t="i1">Check-in dalle 15:00 – check-out entro le 11:00</li>
+        <li data-t="i2">Ingresso autonomo: ti mandiamo le istruzioni dopo il check-in online</li>
+        <li data-t="i3">Colazione: voucher a prezzo convenzionato in un bar vicino (facoltativo)</li>
+        <li data-t="i4">Animali ammessi su richiesta</li>
+        <li data-t="i5">Tassa di soggiorno comunale da pagare in struttura</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 data-t="contatti_t">Contatti</h3>
+      <p>📞 <a href="tel:+393291576417">+39 329 157 6417</a><br>
+      💬 <a href="https://wa.me/393291576417">WhatsApp</a><br>
+      ✉️ <a href="mailto:elesmilebeb@gmail.com">elesmilebeb@gmail.com</a><br>
+      📷 <a href="https://www.instagram.com/elephants_smile_/">Instagram</a> · <a href="https://www.tiktok.com/@elephants.smile">TikTok</a></p>
+      <h3 data-t="canc_t" style="margin-top:18px">Cancellazione</h3>
+      <p data-t="canc">Gratuita fino a 7 giorni prima dell'arrivo, con rimborso completo. Dopo, l'importo non è rimborsabile.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <b>Elephant's Smile B&amp;B</b> · Piazza dei Martiri 8, 95131 Catania · CIR 19087015C230745<br>
+  Matteo's Food S.r.l.s. · P.IVA 05853590874 · <a href="privacy.html" data-t="privacy">Privacy</a>
+</div></footer>
+
+<a class="wa" href="https://wa.me/393291576417" target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="modale" id="modale"><div class="dentro form">
+  <h3 data-t="conf_t">Completa la prenotazione</h3>
+  <div class="riepilogo" id="riepilogo"></div>
+  <label data-t="nome">Nome e cognome</label><input id="f-nome" autocomplete="name">
+  <label>Email</label><input id="f-email" type="email" autocomplete="email">
+  <label data-t="tel">Telefono (WhatsApp)</label><input id="f-tel" type="tel" autocomplete="tel">
+  <label class="check"><input type="checkbox" id="f-ok"> <span data-t="accetto">Accetto la politica di cancellazione (gratuita fino a 7 giorni prima) e l'informativa privacy.</span></label>
+  <p id="f-err" style="color:#b00020;font-size:.9rem"></p>
+  <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="b-paga" onclick="paga()" data-t="paga">Paga con carta</button><button class="btn sec" onclick="chiudi()" data-t="annulla">Annulla</button></div>
+  <p style="font-size:.8rem;color:var(--muted)" data-t="stripe">Verrai portato sulla pagina sicura di Stripe. La camera resta bloccata per 30 minuti.</p>
+</div></div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lb-img" alt=""></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbyprqvEhfCblpuMNPJsYeLdQvVboxrNC-OzvmC61PPGuvlZltOZdUVphHYMzwppSRxC-g/exec';
+const IMG=id=>'https://media.vrbo.com/lodging/141000000/140140000/140132700/140132693/'+id+'.jpg?impolicy=resizecrop&rw=1600&ra=fit';
+const IMGS=id=>'https://media.vrbo.com/lodging/141000000/140140000/140132700/140132693/'+id+'.jpg?impolicy=resizecrop&rw=600&ra=fit';
+const F=['','e0d3adad','18133674','e3737d86','f838f2a7','ca72a7ad','3b76ec43','9e9f69af','749314cf','298c0e3f','3cdc58d7','fba4af8d','239634f5','a3ae12e2','1df35cc7','c0a30187','cb98ff44','2d52417b','d7029f7a','d08c7fd4','b101a990','c557e2a4','ae38c836','0b929be9','06f1c607','b4584924','079170a2','8a328b91','9c1dce3f','f14f0c90','5f47c832','ea713fcc','cec2b404','8b5ca274','bf860462','ac3d602f','6353abfb','7f770cff','5a09cc9e','68b93d9e','31056236','f562c7e1','dbd2edc4','3a899667','d2900973','4cfa5332','5f3597a7','91202f9c','4efcebc2','99306ba8','d14c99fc','e5159046','5591fbe6','32aa8f32','f3337bd7','2ce1d760','e3baf394','f6e693de','59eb8652','820e975b','6bab9e84','866291dc','5c685b4c','674ed0a5','f77d3a2b','c74cb551','38ced4ea','e846fddb','51c75a69','d7525868','1a0849b8'];
+const CAMERE={
+ C2:{foto:[1,21,44,60,70,68,66],it:['Camera 2 – Doppia con balcone vista porto','Letto matrimoniale e balcone affacciato sul porto e sulla piazza. Ideale per coppie.'],en:['Room 2 – Double with harbour-view balcony','Double bed and a balcony overlooking the harbour and the square. Perfect for couples.'],posti:2},
+ C1:{foto:[16,17,19,20,35,40,51,53,55,58,62],it:['Camera 1 – Tripla','Letto matrimoniale e poltrona letto singola. Su richiesta, con supplemento, possiamo montare un letto singolo.'],en:['Room 1 – Triple','Double bed and a single armchair-bed. On request, for a supplement, we can set up a proper single bed.'],posti:3},
+ C3:{foto:[2,7,18,27,33,34,39,38,36,42,50,47,46,54,57,65],it:['Camera 3 – Tripla','Letto matrimoniale e poltrona letto singola, camera luminosa e spaziosa.'],en:['Room 3 – Triple','Double bed and a single armchair-bed, bright and spacious room.'],posti:3},
+ C4:{foto:[31,41,45,49,59,56,61,64,69,67],it:['Camera 4 – Quadrupla su due livelli','Due letti matrimoniali, uno al piano e uno sul soppalco (soffitto basso). Perfetta per famiglie e gruppi di amici.'],en:['Room 4 – Quad on two levels','Two double beds, one downstairs and one on the mezzanine (low ceiling). Great for families and friends.'],posti:4}
+};
+const T={en:{nav_camere:'Rooms',nav_pos:'Location',nav_info:'Info',prenota:'Book',badge:'−10% when you book direct',h1:'Your B&B in the heart of Catania, with a harbour view',sotto:'Four rooms in a period building a short walk from the Central Station and the Cathedral. Book here: lower price than on booking sites and no commission.',verifica:'Check availability',arrivo:'Check-in',partenza:'Check-out',ospiti:'Guests',cerca:'Search',perche_t:'Why book direct',perche_p:'Booking on our website you pay 10% less than on Booking.com and Expedia, you talk directly to us and you get all the arrival instructions right away.',p1_t:'−10% guaranteed',p1:'Compared with booking sites, for the same dates.',p2_t:'Secure payment',p2:'Credit card via Stripe.',p3_t:'Free cancellation',p3:'Up to 7 days before arrival.',camere_t:'Rooms',camere_p:'All with private bathroom, air conditioning, heating, free Wi-Fi and TV.',spazi_t:'The spaces',rec_t:'What our guests say',pos_t:'Location',pos1:'Central Station and airport bus a few minutes on foot',pos2:'Cathedral and fish market about 10 minutes on foot',pos3:'Restaurants, bars and car rentals right downstairs',pos4:'Airport shuttle on request (extra charge)',info_t:'Good to know',i1:'Check-in from 3 pm – check-out by 11 am',i2:'Self check-in: we send you the instructions after the online check-in',i3:'Breakfast: optional voucher at a discounted price in a nearby café',i4:'Pets allowed on request',i5:'City tourist tax to be paid at the property',contatti_t:'Contact',canc_t:'Cancellation',canc:'Free up to 7 days before arrival, with full refund. After that, the amount is non-refundable.',privacy:'Privacy',conf_t:'Complete your booking',nome:'Full name',tel:'Phone (WhatsApp)',accetto:'I accept the cancellation policy (free up to 7 days before) and the privacy notice.',paga:'Pay by card',annulla:'Cancel',stripe:'You will be taken to Stripe’s secure page. The room is held for 30 minutes.',r1:'“Room clean, being cleaned every day by a very warm and nice cleaning lady. Close to Piazza del Duomo, in the city centre.”',r2:'“We had a quite big room with view to the sea. The owner is really friendly and he helped us whenever needed. Bus and train station near.”',r3:'“Matteo (the owner) is a really great guy, understanding and helpful.”'},it:{}};
+let L='it';
+document.querySelectorAll('[data-t]').forEach(e=>T.it[e.dataset.t]=e.innerHTML);
+const S={it:{notti:n=>n+(n===1?' notte':' notti'),tot:'totale',scegli:'Prenota',occupata:'Non disponibile',posti:p=>'max '+p+' persone',nessuna:'Nessuna camera libera per queste date. Prova altre date o scrivici su WhatsApp.',date:'Scegli le date di arrivo e partenza.',attendi:'Sto controllando la disponibilità…',errnome:'Inserisci nome, email e telefono.',errok:'Devi accettare la politica di cancellazione.',vai:'Ti porto al pagamento…',annullato:'Pagamento annullato: la camera non è stata prenotata.',sconto:'già scontato del 10%'},
+ en:{notti:n=>n+(n===1?' night':' nights'),tot:'total',scegli:'Book',occupata:'Not available',posti:p=>'max '+p+' guests',nessuna:'No rooms available for these dates. Try other dates or message us on WhatsApp.',date:'Choose check-in and check-out dates.',attendi:'Checking availability…',errnome:'Please enter name, email and phone.',errok:'Please accept the cancellation policy.',vai:'Taking you to payment…',annullato:'Payment cancelled: the room has not been booked.',sconto:'10% discount included'}};
+function lingua(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=(T[l]||{})[e.dataset.t];if(v)e.innerHTML=v;});
+ document.getElementById('b-it').classList.toggle('on',l==='it');document.getElementById('b-en').classList.toggle('on',l==='en');
+ disegnaCamere();if(ultimo)mostra(ultimo);try{localStorage.setItem('lang',l)}catch(e){}}
+function eur(n){return n.toLocaleString(L==='en'?'en-GB':'it-IT',{style:'currency',currency:'EUR'})}
+function disegnaCamere(){
+ document.getElementById('lista-camere').innerHTML=Object.entries(CAMERE).map(([id,c])=>'<div class="camera"><div class="foto"><img id="img-'+id+'" src="'+IMG(F[c.foto[0]])+'" alt="'+c[L][0]+'" loading="lazy"><div class="frecce"><button onclick="sfoglia(\''+id+'\',-1)">‹</button><button onclick="sfoglia(\''+id+'\',1)">›</button></div></div><div class="testo"><h3>'+c[L][0]+'</h3><p>'+c[L][1]+'</p><span class="tag">'+S[L].posti(c.posti)+'</span><span class="tag">'+(L==='en'?'Private bathroom':'Bagno privato')+'</span><span class="tag">A/C</span><span class="tag">Wi-Fi</span></div></div>').join('');
+}
+const pos={};
+function sfoglia(id,d){const c=CAMERE[id];pos[id]=((pos[id]||0)+d+c.foto.length)%c.foto.length;document.getElementById('img-'+id).src=IMG(F[c.foto[pos[id]]]);}
+function oggi(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+let ultimo=null,scelta=null;
+async function cerca(){
+ const a=arrivo.value,p=partenza.value,box=document.getElementById('risultati');
+ if(!a||!p||p<=a){box.innerHTML='<div class="msg">'+S[L].date+'</div>';return}
+ box.innerHTML='<div class="msg">'+S[L].attendi+'</div>';
+ try{const r=await fetch(API+'?api=disp&arrivo='+a+'&partenza='+p+'&persone='+persone.value);const j=await r.json();
+  if(j.errore)throw new Error(j.errore);ultimo={a,p,n:+persone.value,j};mostra(ultimo);}
+ catch(e){box.innerHTML='<div class="msg">'+e.message+'</div>'}
+}
+function mostra(u){
+ const box=document.getElementById('risultati');const lib=u.j.camere.filter(c=>c.disponibile);
+ box.innerHTML=(lib.length?'':'<div class="msg">'+S[L].nessuna+'</div>')+u.j.camere.map(c=>{const k=CAMERE[c.id];return '<div class="ris'+(c.disponibile?'':' no')+'"><img src="'+IMGS(F[k.foto[0]])+'" alt=""><div><h3>'+k[L][0]+'</h3><span class="tag">'+S[L].posti(k.posti)+'</span>'+(c.notti?'<span class="tag">'+S[L].notti(c.notti)+'</span>':'')+'</div><div class="prezzo">'+(c.disponibile?'<b>'+eur(c.totale)+'</b><small>'+S[L].tot+' · '+S[L].sconto+'</small><br><button class="btn" style="margin-top:8px" onclick="apri(\''+c.id+'\')">'+S[L].scegli+'</button>':'<b style="font-size:1rem">'+S[L].occupata+'</b>')+'</div></div>'}).join('');
+}
+function apri(id){const c=ultimo.j.camere.find(x=>x.id===id);scelta=id;
+ document.getElementById('riepilogo').innerHTML='<b>'+CAMERE[id][L][0]+'</b><br>'+ultimo.a.split('-').reverse().join('/')+' → '+ultimo.p.split('-').reverse().join('/')+' · '+S[L].notti(c.notti)+' · '+ultimo.n+(L==='en'?' guests':' ospiti')+'<br><b>'+eur(c.totale)+'</b>';
+ document.getElementById('f-err').textContent='';document.getElementById('modale').classList.add('on');}
+function chiudi(){document.getElementById('modale').classList.remove('on')}
+async function paga(){
+ const nome=f('f-nome'),email=f('f-email'),tel=f('f-tel'),err=document.getElementById('f-err');
+ if(nome.length<3||!/@/.test(email)||tel.length<6){err.textContent=S[L].errnome;return}
+ if(!document.getElementById('f-ok').checked){err.textContent=S[L].errok;return}
+ const b=document.getElementById('b-paga');b.disabled=true;err.style.color='var(--muted)';err.textContent=S[L].vai;
+ try{const q=new URLSearchParams({api:'paga',camera:scelta,arrivo:ultimo.a,partenza:ultimo.p,persone:ultimo.n,nome,email,tel,lang:L});
+  const r=await fetch(API+'?'+q);const j=await r.json();if(j.errore)throw new Error(j.errore);location.href=j.url;}
+ catch(e){err.style.color='#b00020';err.textContent=e.message;b.disabled=false}
+}
+function f(id){return document.getElementById(id).value.trim()}
+// avvio
+document.getElementById('hero').style.backgroundImage='url('+IMG(F[1])+')';
+document.getElementById('foto-perche').src=IMG(F[22]);
+document.getElementById('galleria').innerHTML=[8,13,15,22,37,43,48,63].map(n=>'<img src="'+IMGS(F[n])+'" alt="" loading="lazy" onclick="lbApri('+n+')">').join('');
+function lbApri(n){document.getElementById('lb-img').src=IMG(F[n]);document.getElementById('lb').classList.add('on')}
+arrivo.min=oggi(0);partenza.min=oggi(1);
+arrivo.addEventListener('change',()=>{partenza.min=arrivo.value;if(!partenza.value||partenza.value<=arrivo.value){const d=new Date(arrivo.value);d.setDate(d.getDate()+2);partenza.value=d.toISOString().slice(0,10)}});
+const qs=new URLSearchParams(location.search);let l0='it';try{l0=qs.get('lang')||localStorage.getItem('lang')||((navigator.language||'it').startsWith('it')?'it':'en')}catch(e){}
+lingua(l0==='en'?'en':'it');
+if(qs.get('annullato'))document.getElementById('risultati').innerHTML='<div class="msg">'+S[L].annullato+'</div>';
+</script>
+</body>
+</html>
